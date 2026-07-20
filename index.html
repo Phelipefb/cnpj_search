@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Consulta de CNPJ's - BrasilAPI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="title">
+        <img
+          src="https://img.icons8.com/?size=100&id=Mf5IDKBchhlr&format=png&color=000000"
+        />
+        <h1>CNPJ - Cadastro Nacional de Pessoa Jurídica</h1>
+      </div>
+      <textarea
+        id="cnpjInput"
+        placeholder="Cole até 500 CNPJs separados por vírgula ou quebra de linha..."
+      ></textarea>
+      <div class="divBotoes">
+        <button onclick="consultarCNPJs()">Consultar</button>
+        <button onclick="exportarParaPDF()">Exportar para PDF</button>
+        <button onclick="exportarParaExcel()">Exportar para Excel</button>
+      </div>
+      <div id="progressoContainer">
+        <label id="progressoLabel">Progresso: 0 / 0</label>
+        <div id="barraProgresso"><div id="barraInterna"></div></div>
+      </div>
+      <div id="resultado">
+        <table id="tabelaResultados">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>CNPJ</th>
+              <th>Empresa</th>
+              <th>Status</th>
+              <th>Logradouro</th>
+              <th>Número</th>
+              <th>Complemento</th>
+              <th>Bairro</th>
+              <th>Município</th>
+              <th>UF</th>
+              <th>CEP</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <div id="tooltip" class="tooltip">Copiado!</div>
+  </body>
+</html>
